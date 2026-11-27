@@ -1,0 +1,10 @@
+cradle:
+  multi:
+    - path: "./src"
+      config: {cradle: {stack: {component: "scopedmap:lib"}}}
+    - path: "./tests/properties"
+      config: {cradle: {stack: {component: "scopedmap:test:properties"}}}
+    - path: "./quickspec"
+      config: {cradle: {stack: {component: "scopedmap:exe:laws"}}}
+    - path: "."
+      config: {cradle: {none: }}

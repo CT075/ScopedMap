@@ -1,0 +1,92 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           scopedmap
+version:        0.1.0.0
+author:         Cameron Wong
+maintainer:     cam@camdar.io
+copyright:      2026 Cameron Wong
+license:        MIT
+license-file:   LICENSE
+build-type:     Simple
+
+library
+  exposed-modules:
+      Data.ScopedMap.Class
+      Data.ScopedMap.Depth
+      Data.ScopedMap.Initial
+  other-modules:
+      Paths_scopedmap
+  hs-source-dirs:
+      src
+  default-extensions:
+      DataKinds
+      DerivingStrategies
+      DerivingVia
+      GADTs
+      LambdaCase
+      MultiWayIf
+      OverloadedRecordDot
+      PatternSynonyms
+      RecordWildCards
+      ViewPatterns
+  ghc-options: -Wall -Wcompat -Wimplicit-lift -Wincomplete-patterns -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-exported-signatures -Wmissing-methods -Wmissing-signatures -Wname-shadowing -Wredundant-bang-patterns -Wredundant-constraints -Wunused-packages -O2
+  build-depends:
+      base >=4.7 && <5
+    , containers
+  default-language: GHC2021
+
+executable laws
+  main-is: Main.hs
+  other-modules:
+      Paths_scopedmap
+  hs-source-dirs:
+      quickspec
+  default-extensions:
+      DataKinds
+      DerivingStrategies
+      DerivingVia
+      GADTs
+      LambdaCase
+      MultiWayIf
+      OverloadedRecordDot
+      PatternSynonyms
+      RecordWildCards
+      ViewPatterns
+  ghc-options: -Wall -Wcompat -Wimplicit-lift -Wincomplete-patterns -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-exported-signatures -Wmissing-methods -Wmissing-signatures -Wname-shadowing -Wredundant-bang-patterns -Wredundant-constraints -Wunused-packages -O2 -Wno-orphans
+  build-depends:
+      QuickCheck
+    , base >=4.7 && <5
+    , quickspec
+    , scopedmap
+  default-language: GHC2021
+
+test-suite properties
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_scopedmap
+  hs-source-dirs:
+      tests/properties
+  default-extensions:
+      DataKinds
+      DerivingStrategies
+      DerivingVia
+      GADTs
+      LambdaCase
+      MultiWayIf
+      OverloadedRecordDot
+      PatternSynonyms
+      RecordWildCards
+      ViewPatterns
+  ghc-options: -Wall -Wcompat -Wimplicit-lift -Wincomplete-patterns -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-exported-signatures -Wmissing-methods -Wmissing-signatures -Wname-shadowing -Wredundant-bang-patterns -Wredundant-constraints -Wunused-packages -O2 -Wno-orphans
+  build-depends:
+      QuickCheck
+    , base >=4.7 && <5
+    , scopedmap
+    , tasty
+    , tasty-quickcheck
+  default-language: GHC2021

@@ -1,0 +1,80 @@
+name:
+    scopedmap
+version:
+    0.1.0.0
+license:
+    MIT
+author:
+    Cameron Wong
+maintainer:
+    cam@camdar.io
+copyright:
+    2026 Cameron Wong
+
+language: GHC2021
+
+ghc-options:
+    - -Wall
+    - -Wcompat
+    - -Wimplicit-lift
+    - -Wincomplete-patterns
+    - -Wincomplete-record-updates
+    - -Wincomplete-uni-patterns
+    - -Wmissing-exported-signatures
+    - -Wmissing-methods
+    - -Wmissing-signatures
+    - -Wname-shadowing
+    - -Wredundant-bang-patterns
+    - -Wredundant-constraints
+    - -Wunused-packages
+    - -O2
+
+default-extensions:
+- DataKinds
+- DerivingStrategies
+- DerivingVia
+- GADTs
+- LambdaCase
+- MultiWayIf
+- OverloadedRecordDot
+- PatternSynonyms
+- RecordWildCards
+- ViewPatterns
+
+dependencies:
+- base >= 4.7 && < 5
+
+library:
+    source-dirs:
+        src
+    dependencies:
+        - containers
+
+tests:
+    properties:
+        source-dirs:
+            tests/properties
+        main:
+            Spec.hs
+        ghc-options:
+            - -Wno-orphans
+        dependencies:
+            - scopedmap
+            - QuickCheck
+            - tasty
+            - tasty-quickcheck
+
+# Not a test, since quickspec prints the laws it finds rather than checking
+# anything. Run it with `stack run laws` and eyeball the output.
+executables:
+    laws:
+        source-dirs:
+            quickspec
+        main:
+            Main.hs
+        ghc-options:
+            - -Wno-orphans
+        dependencies:
+            - scopedmap
+            - QuickCheck
+            - quickspec

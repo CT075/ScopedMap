@@ -1,0 +1,8 @@
+snapshot: lts-24.47
+
+packages:
+- .
+
+extra-deps:
+- quickspec-2.2.2
+- twee-lib-2.7.1
