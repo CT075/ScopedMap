@@ -15,6 +15,7 @@ build-type:     Simple
 
 library
   exposed-modules:
+      Data.ScopedMap
       Data.ScopedMap.Class
       Data.ScopedMap.Depth
       Data.ScopedMap.Initial
@@ -37,31 +38,6 @@ library
   build-depends:
       base >=4.7 && <5
     , containers
-  default-language: GHC2021
-
-executable laws
-  main-is: Main.hs
-  other-modules:
-      Paths_scopedmap
-  hs-source-dirs:
-      quickspec
-  default-extensions:
-      DataKinds
-      DerivingStrategies
-      DerivingVia
-      GADTs
-      LambdaCase
-      MultiWayIf
-      OverloadedRecordDot
-      PatternSynonyms
-      RecordWildCards
-      ViewPatterns
-  ghc-options: -Wall -Wcompat -Wimplicit-lift -Wincomplete-patterns -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-exported-signatures -Wmissing-methods -Wmissing-signatures -Wname-shadowing -Wredundant-bang-patterns -Wredundant-constraints -Wunused-packages -O2 -Wno-orphans
-  build-depends:
-      QuickCheck
-    , base >=4.7 && <5
-    , quickspec
-    , scopedmap
   default-language: GHC2021
 
 test-suite properties

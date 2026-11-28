@@ -1,19 +1,27 @@
-{-# LANGUAGE KindSignatures #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
--- | The scoped-map interface, kept separate from any implementation so that the
--- law suite can be run against all of them. `Data.ScopedMap.Initial` is one
--- instance; the test package carries several more, including deliberately wrong
--- ones used as negative controls.
---
--- `Depth` is re-exported so that an instance needs only this one import.
-module Data.ScopedMap.Class (Depth (..), ScopedMap (..)) where
+module Data.ScopedMap.Class (Depth (..), IScopedMap (..)) where
 
 import Data.Kind (Type)
 import Data.ScopedMap.Depth (Depth (..))
 
-class ScopedMap (t :: Type -> Type -> Depth -> Type) where
-  empty :: t k v Z
-  put :: k -> v -> t k v n -> t k v n
-  enter :: t k v n -> t k v (S n)
-  leave :: t k v (S n) -> t k v n
-  get :: (Eq k, Monoid v) => k -> t k v n -> v
+-- Scoped maps over keys [k], observed as the monoid [v] at depth [t].
+--
+-- [v] is a parameter of the class rather than an argument of [t] so that a
+-- representation can report something other than what it stores: a
+-- `Map k v`-backed `T k v` is an `IScopedMap k (First v)`, because looking up a
+-- shadowed key there yields the innermost binding and nothing else. The fundep
+-- is what lets `empty` and `enter` mention neither [k] nor [v].
+class
+  (Eq k, Monoid v) =>
+  IScopedMap
+    (k :: Type)
+    (v :: Type)
+    (t :: Depth -> Type)
+    | t -> k v
+  where
+  empty :: t Z
+  put :: k -> v -> t n -> t n
+  enter :: t n -> t (S n)
+  leave :: t (S n) -> t n
+  get :: k -> t n -> v
